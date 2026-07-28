@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../public/global.css" />
+  <title>404 – Page Not Found</title>
+  <style>
+    /* use the same design tokens from global.css */
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-secondary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 20px;
+      margin: 0;
+      transition: background var(--transition-base), color var(--transition-base);
+    }
+
+    .notfound-card {
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      padding: 40px 24px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      transition: background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .notfound-code {
+      margin: 0;
+      font-size: 96px;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1;
+    }
+
+    .notfound-title {
+      margin: 20px 0 10px;
+      font-size: 28px;
+      color: var(--text-primary);
+    }
+
+    .notfound-desc {
+      margin: 0 auto 30px;
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .notfound-link {
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--brand);
+      color: var(--text-inverse);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background var(--transition-fast), transform 0.15s ease;
+    }
+    .notfound-link:hover {
+      background: var(--brand-hover, var(--brand));
+      transform: scale(1.02);
+    }
+    .notfound-link:active {
+      transform: scale(0.97);
+    }
+
+    /* responsive */
+    @media (max-width: 640px) {
+      .notfound-code {
+        font-size: 72px;
+      }
+      .notfound-title {
+        font-size: 24px;
+      }
+      .notfound-card {
+        padding: 32px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="notfound-card">
+    <h1 class="notfound-code">404</h1>
+    <h2 class="notfound-title">Page Not Found</h2>
+    <p class="notfound-desc">
+      Sorry, the page you're looking for doesn't exist, has been moved,
+      or the URL may be incorrect.
+    </p>
+    <a href="/dashboard" class="notfound-link">← Go To The Dashboard</a>
+  </div>
+</body>
+</html>

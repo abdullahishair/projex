@@ -1,0 +1,6 @@
+import { createClient } from "@supabase/supabase-js";
+import { env } from "../configs/env.js";
+const {SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY}= env
+export const supabase = createClient(SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY)
+
+

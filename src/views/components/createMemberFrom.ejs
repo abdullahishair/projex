@@ -1,0 +1,450 @@
+<style>
+  /* ---- overlay (full viewport, right‑aligned) ---- */
+  #create-member-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    padding: 16px;
+    z-index: 1000;
+    width: 60%;
+    overflow-y: auto;
+    min-height: 100vh;
+    max-height: 100vh;
+    background: var(--bg-primary, #1a1a2e);
+    box-sizing: border-box;
+    display: none
+  }
+
+  @media (max-width: 768px) {
+    #create-member-overlay {
+      width: 100%;
+      padding: 12px;
+    }
+  }
+
+  /* ---- card ---- */
+  .create-member-form-card {
+    background: var(--bg-primary, #1a1a2e);
+    border: 1px solid var(--border-color, #2a2a4a);
+    box-shadow: var(--shadow-lg, 0 25px 50px -12px rgba(0, 0, 0, 0.6));
+    border-radius: 1.5rem;
+    padding: 2rem;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .create-member-form-header {
+    margin-bottom: 2rem;
+  }
+
+  .create-member-form-title {
+    color: var(--text-primary, #e0e0e0);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .create-member-form-subtitle {
+    color: var(--text-secondary, #a0a0b8);
+    font-size: 0.875rem;
+    margin: 0.5rem 0 0 0;
+  }
+
+  .create-member-form-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  .create-member-form-group {
+    width: 100%;
+  }
+
+  .create-member-form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary, #a0a0b8);
+    margin-bottom: 0.5rem;
+  }
+
+  .create-member-form-required {
+    color: var(--text-primary, #e0e0e0);
+  }
+
+  .create-member-form-input,
+  .create-member-form-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-color, #2a2a4a);
+    background: var(--bg-secondary, #16213e);
+    color: var(--text-primary, #e0e0e0);
+    outline: none;
+    font-size: 1rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .create-member-form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    padding-right: 2.5rem;
+  }
+
+  .create-member-form-input:focus,
+  .create-member-form-select:focus {
+    border-color: var(--brand, #6c63ff);
+    box-shadow: 0 0 0 3px var(--brand-light, rgba(108, 99, 255, 0.25));
+  }
+
+  .create-member-form-error {
+    font-size: 0.75rem;
+    color: #ff6b6b;
+    margin-top: 0.25rem;
+    min-height: 1.25rem;
+  }
+
+  .create-member-form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .create-member-form-btn-secondary {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 1px solid var(--border-color, #2a2a4a);
+    background: var(--bg-tertiary, #0f3460);
+    color: var(--text-primary, #e0e0e0);
+    box-sizing: border-box;
+    transition: background 0.15s ease, transform 0.1s;
+  }
+
+  .create-member-form-btn-secondary:hover {
+    background: var(--bg-hover, #1a1a40);
+  }
+
+  .create-member-form-btn-submit {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    color: var(--text-inverse, #ffffff);
+    background: var(--brand, #6c63ff);
+    box-sizing: border-box;
+    transition: background 0.15s ease, transform 0.1s;
+  }
+
+  .create-member-form-btn-submit:hover {
+    background: var(--brand-hover, #5a52e0);
+  }
+
+  .create-member-form-btn-submit:active {
+    transform: scale(0.98);
+  }
+
+  .create-member-form-btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* ---- toggle button ---- */
+  .create-member-toggle-btn {
+    padding: 0.75rem 1.5rem;
+    background: var(--brand, #6c63ff);
+    color: var(--text-inverse, #ffffff);
+    border: none;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.15s ease, transform 0.1s;
+  }
+
+  .create-member-toggle-btn:hover {
+    background: var(--brand-hover, #5a52e0);
+  }
+
+  .create-member-toggle-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* ---- error popup (floating) ---- */
+  #memberErrorPopup {
+    position: fixed;
+    top: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-primary, #1a1a2e);
+    border: 1px solid var(--border-color, #2a2a4a);
+    color: var(--text-primary, #e0e0e0);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-lg, 0 25px 50px -12px rgba(0, 0, 0, 0.6));
+    z-index: 1001;
+    display: none;
+    max-width: 90%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+</style>
+
+<!-- Overlay -->
+<div id="create-member-overlay">
+  <div class="create-member-form-card">
+    <div class="create-member-form-header">
+      <h1 class="create-member-form-title">Create Member</h1>
+      <p class="create-member-form-subtitle">Add a new member to your team</p>
+    </div>
+
+    <form id="createMemberForm" class="create-member-form-form" novalidate>
+      <!-- Name -->
+      <div class="create-member-form-group">
+        <label class="create-member-form-label" for="memberName">
+          Name <span class="create-member-form-required">*</span>
+        </label>
+        <input id="memberName" name="name" type="text" placeholder="e.g. Alex Rivera" class="create-member-form-input"
+          required />
+        <p id="nameError" class="create-member-form-error"></p>
+      </div>
+
+      <!-- Email -->
+      <div class="create-member-form-group">
+        <label class="create-member-form-label" for="memberEmail">
+          Email <span class="create-member-form-required">*</span>
+        </label>
+        <input id="memberEmail" name="email" type="email" placeholder="alex@company.com"
+          class="create-member-form-input" required />
+        <p id="emailError" class="create-member-form-error"></p>
+      </div>
+
+      <!-- Password -->
+      <div class="create-member-form-group">
+        <label class="create-member-form-label" for="memberPassword">
+          Password <span class="create-member-form-required">*</span>
+        </label>
+        <input id="memberPassword" name="password" type="password" placeholder="Min. 8 characters"
+          class="create-member-form-input" required minlength="8" />
+        <p id="passwordError" class="create-member-form-error"></p>
+      </div>
+
+      <!-- Role (optional — defaults to Admin) -->
+      <div class="create-member-form-group">
+        <label class="create-member-form-label" for="memberRole">
+          Role
+        </label>
+        <select id="memberRole" name="role" class="create-member-form-select">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+        <p id="roleError" class="create-member-form-error"></p>
+      </div>
+
+      <!-- Actions -->
+      <div class="create-member-form-actions">
+        <button type="button" id="memberCancelBtn" class="create-member-form-btn-secondary">
+          Cancel
+        </button>
+        <button type="submit" id="memberSubmitBtn" class="create-member-form-btn-submit">
+          Create Member
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- floating error popup -->
+  <div id="memberErrorPopup"></div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    const overlay = document.getElementById('create-member-overlay');
+    const toggleBtn = document.getElementById('create-member'); // lives outside this component
+    const cancelBtn = document.getElementById('memberCancelBtn');
+    const submitBtn = document.getElementById('memberSubmitBtn');
+    const form = document.getElementById('createMemberForm');
+    const errorPopup = document.getElementById('memberErrorPopup');
+
+    const nameInput = document.getElementById('memberName');
+    const emailInput = document.getElementById('memberEmail');
+    const passwordInput = document.getElementById('memberPassword');
+    const roleSelect = document.getElementById('memberRole');
+
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const roleError = document.getElementById('roleError'); // unused now (role is optional), kept for markup symmetry
+
+    let popupTimer = null;
+
+    // ---- error popup helpers ----
+    function showErrorPopup(message) {
+      errorPopup.textContent = message || 'Something went wrong.';
+      errorPopup.style.display = 'block';
+      clearTimeout(popupTimer);
+      popupTimer = setTimeout(function () {
+        errorPopup.style.display = 'none';
+      }, 4000);
+    }
+
+    function hideErrorPopup() {
+      clearTimeout(popupTimer);
+      errorPopup.style.display = 'none';
+    }
+
+    // ---- reset form ----
+    function resetForm() {
+      form.reset();
+      nameError.textContent = '';
+      emailError.textContent = '';
+      passwordError.textContent = '';
+      roleError.textContent = '';
+      hideErrorPopup();
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Create Member';
+    }
+
+    // ---- open overlay ----
+    function openMemberOverlay() {
+      overlay.style.display = 'block';
+      setTimeout(function () {
+        nameInput.focus();
+      }, 100);
+    }
+
+    // ---- close overlay ----
+    function closeMemberOverlay() {
+      overlay.style.display = 'none';
+      resetForm();
+    }
+
+    // ---- expose globally ----
+    window.openMemberOverlay = openMemberOverlay;
+    window.closeMemberOverlay = closeMemberOverlay;
+
+    // ---- toggle button (guarded — may not exist on every page that includes this component) ----
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', openMemberOverlay);
+    }
+
+    // ---- close on outside click (overlay background) ----
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) {
+        closeMemberOverlay();
+      }
+    });
+
+    // ---- cancel button ----
+    cancelBtn.addEventListener('click', closeMemberOverlay);
+
+    // ---- close on Escape key ----
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.style.display === 'block') {
+        closeMemberOverlay();
+      }
+    });
+
+    // ---- basic validation using native constraints (required / type / minlength) ----
+    function validateField(input, errorEl) {
+      if (!input.checkValidity()) {
+        errorEl.textContent = input.validationMessage;
+        return false;
+      }
+      errorEl.textContent = '';
+      return true;
+    }
+
+    // ---- clear errors as the user types/selects ----
+    nameInput.addEventListener('input', function () {
+      nameError.textContent = '';
+      hideErrorPopup();
+    });
+    emailInput.addEventListener('input', function () {
+      emailError.textContent = '';
+      hideErrorPopup();
+    });
+    passwordInput.addEventListener('input', function () {
+      passwordError.textContent = '';
+      hideErrorPopup();
+    });
+
+    // ---- form submit ----
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      hideErrorPopup();
+
+      const nameValid = validateField(nameInput, nameError);
+      const emailValid = validateField(emailInput, emailError);
+      const passwordValid = validateField(passwordInput, passwordError);
+
+      if (!nameValid || !emailValid || !passwordValid) return;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      // Role is optional — default to "admin" if not chosen, then uppercase before sending
+      let role = roleSelect.value.trim();
+      if (!role) role = 'admin';
+      role = role.toUpperCase();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Creating…';
+
+
+      try {
+        const res = await fetch('/api/members', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, role })
+
+
+        });
+
+        if (!res.ok) {
+          // Server error content is intentionally ignored — generic message only
+          showErrorPopup('Failed to create member. Please try again.');
+          return;
+        }
+
+        const result = await res.json();
+        window.location.href = "/dashboard/members"
+
+        closeMemberOverlay();
+        showErrorPopup('✅ Member created successfully!');
+        errorPopup.style.borderColor = '#4caf50';
+        setTimeout(function () {
+          errorPopup.style.borderColor = '';
+        }, 4000);
+
+      } catch (err) {
+        console.error('Create member error:', err);
+        showErrorPopup('Network error. Please check your connection.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Create Member';
+      }
+    });
+
+  })();
+</script>

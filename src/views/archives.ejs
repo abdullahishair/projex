@@ -1,0 +1,319 @@
+<div style="
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+  width:100%;
+">
+
+
+
+  <!-- =========================
+     BANNER
+========================= -->
+
+  <section class="theme-transition" style="
+  background:var(--bg-primary);
+  border:1px solid var(--border-color);
+  border-radius:18px;
+  padding:clamp(20px,4vw,32px);
+  box-shadow:var(--shadow-sm);
+">
+
+
+    <h1 style="
+  font-size:clamp(24px,3vw,30px);
+  font-weight:700;
+  margin-bottom:8px;
+">
+      Archives
+    </h1>
+
+
+    <p style="
+ color:var(--text-secondary);
+">
+      Manage deleted projects and restore them when needed.
+    </p>
+
+
+  </section>
+
+
+
+
+
+  <!-- =========================
+     ARCHIVES LIST
+========================= -->
+
+
+  <% if (!archives || archives.length===0) { %>
+
+
+    <section style="
+ min-height:300px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ background:var(--bg-primary);
+ border:1px solid var(--border-color);
+ border-radius:18px;
+ color:var(--text-secondary);
+">
+
+
+      <i data-lucide="archive-x" style="
+ width:48px;
+ height:48px;
+">
+      </i>
+
+
+      <h2 style="
+ color:var(--text-primary);
+ font-size:20px;
+">
+        No archived projects
+      </h2>
+
+
+      <p>
+        Your deleted projects will appear here.
+      </p>
+
+
+    </section>
+
+
+    <% } else { %>
+
+
+
+      <section style="
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));
+ gap:24px;
+">
+
+
+
+        <% archives.forEach(archive=> { %>
+
+
+
+
+          <article class="theme-transition" style="
+ background:var(--bg-primary);
+ border:1px solid var(--border-color);
+ border-radius:16px;
+ overflow:hidden;
+ box-shadow:var(--shadow-sm);
+">
+
+
+
+            <div style="
+ height:180px;
+ background:var(--bg-tertiary);
+">
+
+
+
+              <img src="<%= archive.thumbnail %>" alt="<%= archive.title %>" style="
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    display:block;
+  ">
+
+            </div>
+
+
+
+
+
+            <div style="
+ padding:20px;
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+">
+
+
+
+              <h3 style="
+ font-size:18px;
+ font-weight:700;
+">
+                <%= archive.title %>
+              </h3>
+
+
+
+              <p style="
+ color:var(--text-secondary);
+ font-size:14px;
+ line-height:1.5;
+">
+                <%= archive.description %>
+              </p>
+
+
+
+
+              <div style="
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+">
+
+
+
+                <span style="
+ padding:6px 12px;
+ border-radius:999px;
+ background:var(--brand-light);
+ color:var(--brand);
+ font-size:12px;
+ font-weight:600;
+">
+                  <%= archive.status %>
+                </span>
+
+
+
+
+
+                <div style="
+ display:flex;
+ gap:8px;
+">
+
+
+
+                  <form action="/api/archives/<%=archive.id%>" method="post">
+
+<button
+  type="submit"
+  title="Restore"
+  style="
+    width:36px;
+    height:36px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:none;
+    border-radius:8px;
+    background:var(--bg-tertiary);
+    color:var(--brand);
+    cursor:pointer;
+    transition:background var(--transition-fast);
+  "
+  onmouseover="this.style.background='var(--bg-hover)'"
+  onmouseout="this.style.background='var(--bg-tertiary)'"
+>
+  <i
+    data-lucide="rotate-ccw"
+    style="
+      width:17px;
+      height:17px;
+    "
+  ></i>
+</button>
+                  </form>
+
+
+
+
+
+<button
+  type="button"
+  onclick="deleteArchive('<%= archive.id %>')"
+  title="Delete"
+  style="
+    width:36px;
+    height:36px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:none;
+    border-radius:8px;
+    background:var(--bg-tertiary);
+    color:#ef4444;
+    cursor:pointer;
+    transition:background var(--transition-fast);
+  "
+  onmouseover="this.style.background='var(--bg-hover)'"
+  onmouseout="this.style.background='var(--bg-tertiary)'"
+>
+  <i
+    data-lucide="trash-2"
+    style="
+      width:17px;
+      height:17px;
+    "
+  ></i>
+</button>
+
+
+
+                </div>
+
+
+              </div>
+
+
+            </div>
+
+
+          </article>
+
+
+
+          <% }) %>
+
+
+
+      </section>
+
+
+      <% } %>
+
+
+
+</div>
+
+
+
+<script>
+
+  // DELTTE Archive
+  async function deleteArchive(id) {
+    try {
+      const response = await fetch(`/api/archives/${id}`, {
+        method: "DELETE",
+      });
+
+      if (response.ok) {
+        window.location.href = "/dashboard/archives";
+      }
+
+    } catch (error) {
+      console.error("Error:deleting this project")
+
+    }
+
+
+
+  }
+
+
+
+
+
+  lucide.createIcons();
+</script>

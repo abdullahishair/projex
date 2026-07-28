@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#3b82f6">
+
+
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+
+    <link rel="stylesheet" href="/public/global.css">
+
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+
+    <title>Dashboard</title>
+
+</head>
+
+
+<body style="display:flex">
+
+
+    <%- include('../partials/navbar.ejs') %>
+
+
+        <%- include('../partials/sidebar.ejs') %>
+ 
+
+
+
+            <main id="mainContent" style="
+ min-height:100vh;
+ margin-top:80px;
+ padding:24px;
+ background:var(--bg-secondary);
+ width:100%;
+ box-sizing:border-box;
+">
+
+
+                <div style="
+ width:100%;
+ max-width:1600px;
+ margin:auto;
+">
+
+                    <%- body %>
+
+                </div>
+
+
+
+            </main>
+
+
+
+
+
+
+
+            <script src="../../public/script.js"></script>
+
+
+</body>
+
+</html>

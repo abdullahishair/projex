@@ -1,0 +1,372 @@
+<div style="
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+">
+
+
+<!-- =========================
+     WELCOME BANNER
+========================= -->
+
+<section class="theme-transition" style="
+  background:var(--brand);
+  color:var(--text-inverse);
+  padding:32px;
+  border-radius:18px;
+  box-shadow:var(--shadow-md);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+">
+
+  <div>
+    <h1 style="
+      font-size:30px;
+      font-weight:700;
+      margin-bottom:8px;
+    ">
+      Welcome back, <%= member.name %> 👋
+    </h1>
+
+    <p style="
+      opacity:.9;
+      font-size:15px;
+    ">
+      Manage your projects, members, and archives from your dashboard.
+    </p>
+  </div>
+
+
+  <div style="
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:color-mix(in srgb, var(--text-inverse) 20%, transparent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  ">
+    <i data-lucide="layout-dashboard"
+       style="width:32px;height:32px;">
+    </i>
+  </div>
+
+</section>
+
+
+
+
+<!-- =========================
+     STATISTICS CARDS
+========================= -->
+
+<%
+const cards = [
+  {
+    title: "Total Projects",
+    value: totalProjects,
+    icon: "folder-kanban"
+  },
+  {
+    title: "Completed Projects",
+    value: totalCompletedProjects,
+    icon: "circle-check"
+  },
+  {
+    title: "Total Members",
+    value: totalMembers,
+    icon: "users"
+  },
+  {
+    title: "Archives",
+    value: totalArchives,
+    icon: "archive"
+  }
+];
+%>
+
+
+
+<section style="
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+">
+
+
+<% cards.forEach(card => { %>
+
+
+<div class="theme-transition" style="
+  background:var(--bg-primary);
+  color:var(--text-primary);
+  border:1px solid var(--border-color);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:var(--shadow-sm);
+">
+
+
+  <div style="
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    background:var(--brand-light);
+    color:var(--brand);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:18px;
+  ">
+
+    <i data-lucide="<%= card.icon %>"
+       style="width:24px;height:24px;">
+    </i>
+
+  </div>
+
+
+  <h2 style="
+    font-size:30px;
+    font-weight:700;
+  ">
+    <%= card.value %>
+  </h2>
+
+
+  <p style="
+    color:var(--text-secondary);
+    margin-top:6px;
+  ">
+    <%= card.title %>
+  </p>
+
+
+</div>
+
+
+<% }) %>
+
+
+</section>
+
+
+
+
+
+
+<!-- =========================
+     RECENT PROJECTS
+========================= -->
+
+
+<section>
+
+
+  <div style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+  ">
+
+
+    <h2 style="
+      font-size:22px;
+      font-weight:700;
+    ">
+      Recent Projects
+    </h2>
+
+
+
+    <a href="/dashboard/projects"
+      style="
+        color:var(--brand);
+        text-decoration:none;
+        font-weight:600;
+        font-size:14px;
+      ">
+      View all
+    </a>
+
+
+  </div>
+
+
+
+
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+  ">
+
+
+    <% if(!recentProjects || recentProjects.length === 0){ %>
+
+
+      <div class="theme-transition" style="
+        background:var(--bg-primary);
+        border:1px solid var(--border-color);
+        border-radius:16px;
+        padding:40px;
+        text-align:center;
+        color:var(--text-secondary);
+      ">
+
+        <i data-lucide="folder-open"
+        style="
+          width:40px;
+          height:40px;
+          margin-bottom:12px;
+        ">
+        </i>
+
+        <h3 style="
+          color:var(--text-primary);
+          margin-bottom:6px;
+        ">
+          No projects yet
+        </h3>
+
+        <p>
+          Create your first project to see it here.
+        </p>
+
+      </div>
+
+
+    <% } else { %>
+
+
+
+
+
+    <% recentProjects.forEach(project => { %>
+
+
+      <article class="theme-transition" style="
+        background:var(--bg-primary);
+        color:var(--text-primary);
+        border:1px solid var(--border-color);
+        border-radius:16px;
+        overflow:hidden;
+        box-shadow:var(--shadow-sm);
+      ">
+
+
+        <div style="
+          width:100%;
+          height:170px;
+          background:var(--bg-tertiary);
+          overflow:hidden;
+        ">
+
+
+          <img
+            src="<%= project.thumbnail %>?auto=format&fit=crop&w=600&q=70"
+            alt="<%= project.title %>"
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="340"
+            style="
+              width:100%;
+              height:100%;
+              object-fit:cover;
+              display:block;
+            "
+          >
+
+
+        </div>
+
+
+
+
+
+        <div style="padding:18px;">
+
+
+          <h3 style="
+            font-size:18px;
+            font-weight:700;
+            margin-bottom:8px;
+          ">
+            <%= project.title %>
+          </h3>
+
+
+
+          <p style="
+            color:var(--text-secondary);
+            font-size:14px;
+            line-height:1.5;
+            margin-bottom:14px;
+          ">
+            <%= project.description %>
+          </p>
+
+
+
+
+
+          <span style="
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            padding:6px 12px;
+            border-radius:999px;
+            background:var(--brand-light);
+            color:var(--brand);
+            font-size:12px;
+            font-weight:600;
+          ">
+
+
+            <i data-lucide="circle-dot"
+              style="
+                width:14px;
+                height:14px;
+              ">
+            </i>
+
+
+            <%= project.status %>
+
+
+          </span>
+
+
+
+        </div>
+
+
+      </article>
+
+
+
+    <% }) %>
+
+
+    <% } %>
+
+
+  </div>
+
+
+</section>
+
+
+</div>
+
+
+
+<script>
+  lucide.createIcons();
+</script>

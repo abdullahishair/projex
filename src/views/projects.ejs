@@ -1,0 +1,384 @@
+<!-- create project form modal -->
+
+<%- include('./components/createProjectForm.ejs')%>
+
+
+
+
+  <div style="
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+  width:100%;
+">
+
+
+
+
+
+
+
+    <!-- =========================
+       HEADER
+  ========================= -->
+    <section class="theme-transition" style="
+    width:100%;
+    background:var(--bg-primary);
+    border:1px solid var(--border-color);
+    border-radius:18px;
+    padding:clamp(20px,4vw,32px);
+    box-shadow:var(--shadow-sm);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+  ">
+      <div style="min-width:220px;">
+        <h1 style="
+        font-size:clamp(22px,3vw,30px);
+        font-weight:700;
+        margin-bottom:8px;
+        color:var(--text-primary);
+      ">
+          Projects
+        </h1>
+        <p style="color:var(--text-secondary);">
+          Manage and track all your projects.
+        </p>
+      </div>
+
+      <button id="create-project-button" style="
+         display:flex;
+         align-items:center;
+         justify-content:center;
+         gap:8px;
+         padding:11px 18px;
+         border-radius:10px;
+         background:var(--brand);
+         color:var(--text-inverse);
+         text-decoration:none;
+         font-weight:600;
+         white-space:nowrap;
+         transition:background var(--transition-fast);
+       " onmouseover="this.style.background='var(--brand-hover)'" onmouseout="this.style.background='var(--brand)'">
+        <i data-lucide="plus" style="width:18px;height:18px;color:inherit;"></i>
+        Add Project
+      </button>
+    </section>
+
+    <!-- =========================
+       FILTERS
+  ========================= -->
+    <% if (!projects || projects.length===0) { %>
+
+      <section style="
+  min-height:320px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  background:var(--bg-primary);
+  border:1px solid var(--border-color);
+  border-radius:18px;
+  text-align:center;
+  padding:32px;
+">
+
+        <i data-lucide="folder-open" style="
+      width:56px;
+      height:56px;
+      color:var(--text-secondary);
+    "></i>
+
+        <h2 style="
+    font-size:22px;
+    color:var(--text-primary);
+    margin:0;
+  ">
+          No projects yet
+        </h2>
+
+        <p style="
+    color:var(--text-secondary);
+    max-width:420px;
+    margin:0;
+    line-height:1.6;
+  ">
+          Create your first project to start organizing and tracking your work.
+        </p>
+        <button class="create-project-button" style="
+         display:flex;
+         align-items:center;
+         justify-content:center;
+         gap:8px;
+         padding:11px 18px;
+         border-radius:10px;
+         background:var(--brand);
+         color:var(--text-inverse);
+         text-decoration:none;
+         font-weight:600;
+         white-space:nowrap;
+         transition:background var(--transition-fast);
+       " onmouseover="this.style.background='var(--brand-hover)'" onmouseout="this.style.background='var(--brand)'">
+          <i data-lucide="plus" style="width:18px;height:18px;color:inherit;"></i>
+          Add Project
+        </button>
+
+      </section>
+
+      <% } else { %>
+
+        <section style="
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+">
+
+          <% const filters=[ { name: "All" , value: "ALL" , icon: "layers" }, { name: "Pending" , value: "PENDING" ,
+            icon: "clock" }, { name: "Active" , value: "ACTIVE" , icon: "play" }, { name: "Completed" ,
+            value: "COMPLETED" , icon: "circle-check" } ]; %>
+
+            <% filters.forEach(filter=> { %>
+              <button class="project-filter" data-status="<%= filter.value %>" style="
+        display:flex;
+        align-items:center;
+        gap:8px;
+        padding:10px 16px;
+        border-radius:999px;
+        border:1px solid var(--border-color);
+        background:var(--bg-primary);
+        color:var(--text-primary);
+        cursor:pointer;
+        transition:background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+        font-weight:500;
+        font-size:0.9rem;
+        white-space:nowrap;
+      ">
+                <i data-lucide="<%= filter.icon %>" style="width:16px;height:16px;"></i>
+                <%= filter.name %>
+              </button>
+              <% }) %>
+
+        </section>
+
+        <% } %>
+
+          <!-- =========================
+       PROJECT GRID
+  ========================= -->
+
+
+
+
+
+
+
+
+          <section id="projectGrid" style="
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));
+    gap:24px;
+  ">
+            <% projects.forEach(project=> { %>
+              <article class="project-card theme-transition" data-status="<%= project.status %>" style="
+          background:var(--bg-primary);
+          border:1px solid var(--border-color);
+          border-radius:16px;
+          overflow:hidden;
+          box-shadow:var(--shadow-sm);
+          transition:var(--transition-base);
+          display:block; /* JS will hide/show via display */
+        ">
+                <div style="height:180px; background:var(--bg-tertiary);">
+                  <img src="<%= project.thumbnail %>?auto=format&fit=crop&w=600&q=70" alt="<%= project.title %>"
+                    loading="lazy" decoding="async" style="
+              width:100%;
+              height:100%;
+              object-fit:cover;
+              display:block;
+            ">
+                </div>
+
+                <div style="padding:20px; display:flex; flex-direction:column; gap:14px;">
+                  <h3 style="font-size:18px; font-weight:700; color:var(--text-primary);">
+                    <%= project.title %>
+                  </h3>
+                  <p style="color:var(--text-secondary); font-size:14px; line-height:1.5;">
+                    <%= project.description %>
+                  </p>
+
+                  <div
+                    style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <span style="
+              padding:6px 12px;
+              border-radius:999px;
+              background:var(--brand-light);
+              color:var(--brand);
+              font-size:12px;
+              font-weight:600;
+            ">
+                      <%= project.status %>
+                    </span>
+
+                    <div style="display:flex; gap:8px;">
+                      <a href="/dashboard/projects/<%= project.id %>" style="
+                   width:36px;
+                   height:36px;
+                   display:flex;
+                   align-items:center;
+                   justify-content:center;
+                   border-radius:8px;
+                   background:var(--bg-tertiary);
+                   color:var(--text-primary);
+                   text-decoration:none;
+                   transition:background var(--transition-fast);
+                 " onmouseover="this.style.background='var(--bg-hover)'"
+                        onmouseout="this.style.background='var(--bg-tertiary)'">
+                        <i data-lucide="edit" style="width:17px;height:17px;"></i>
+                      </a>
+
+
+
+                      <button style="
+      width:36px;
+      height:36px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:none;
+      cursor:pointer;
+      border-radius:8px;
+      background:var(--bg-tertiary);
+      color:#ef4444;
+      transition:background var(--transition-fast);
+    " onmouseover="this.style.background='var(--bg-hover)'" onmouseout="this.style.background='var(--bg-tertiary)'"
+                        onclick="deleteProject('<%= project.id %>')">
+                        <i data-lucide="trash-2" style="width:17px;height:17px;"></i>
+                      </button>
+
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <% }) %>
+          </section>
+
+  </div>
+
+  <!-- =========================
+     JAVASCRIPT – FILTER LOGIC
+========================= -->
+<script>
+  // =========================
+  // DELETE PROJECT
+  // =========================
+  async function deleteProject(id) {
+    try {
+      const response = await fetch(`/api/projects/${id}`, {
+        method: "DELETE",
+      });
+      if (response.ok) {
+        window.location.href = "/dashboard/projects";
+      }
+    } catch (error) {
+      console.error("Error deleting project:", error);
+    }
+  }
+
+  // =========================
+  // FILTER LOGIC – ALWAYS WORKS
+  // =========================
+  (function () {
+    'use strict';
+
+    // ---- Prevent duplicate ----
+    if (window.__projectFilterReady) return;
+    window.__projectFilterReady = true;
+
+    // ---- Render function ----
+    function renderFilters() {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.project-filter');
+
+      // Determine active filter: look for a button with class 'active' or style from brand
+      let activeStatus = 'ALL';
+      buttons.forEach(btn => {
+        const status = (btn.dataset.status || '').toUpperCase();
+        if (btn.classList.contains('active') || btn.style.background === 'var(--brand)') {
+          activeStatus = status;
+        }
+      });
+
+      // If no active button found, default to ALL
+      // (but we also need to set the ALL button as active if none)
+      const allBtn = document.querySelector('.project-filter[data-status="ALL"]');
+      if (allBtn && !document.querySelector('.project-filter.active')) {
+        activeStatus = 'ALL';
+        // we'll update styles below
+      }
+
+      // Filter cards
+      cards.forEach(card => {
+        const cardStatus = (card.dataset.status || '').toUpperCase();
+        const show = (activeStatus === 'ALL' || cardStatus === activeStatus);
+        card.style.display = show ? 'block' : 'none';
+      });
+
+      // Update button styles
+      buttons.forEach(btn => {
+        const status = (btn.dataset.status || '').toUpperCase();
+        const isActive = (status === activeStatus);
+        if (isActive) {
+          btn.style.background = 'var(--brand)';
+          btn.style.color = 'var(--text-inverse)';
+          btn.style.borderColor = 'var(--brand)';
+          btn.classList.add('active');
+        } else {
+          btn.style.background = 'var(--bg-primary)';
+          btn.style.color = 'var(--text-primary)';
+          btn.style.borderColor = 'var(--border-color)';
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // ---- Click handler (event delegation on document) ----
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('.project-filter');
+      if (!btn) return;
+      e.preventDefault();
+      // Set this button as active (by adding class) and remove from others
+      document.querySelectorAll('.project-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFilters();
+    });
+
+    // ---- Open overlay (unchanged) ----
+    function openOverlay() {
+      const overlay = document.getElementById('create-project-overlay');
+      if (overlay) overlay.style.display = 'block';
+    }
+    document.getElementById('create-project-button')?.addEventListener('click', openOverlay);
+    document.querySelector('.create-project-button')?.addEventListener('click', openOverlay);
+
+    // ---- Initial render ----
+    function init() {
+      renderFilters();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // ---- Run on load and SPA navigation ----
+    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('turbolinks:load', init);
+    document.addEventListener('turbo:load', init);
+    // Fallback if already loaded
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      init();
+    }
+
+  })();
+</script>

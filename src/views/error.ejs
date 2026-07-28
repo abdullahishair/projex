@@ -1,0 +1,138 @@
+<div class="error-wrapper theme-transition">
+
+  <div class="error-card theme-transition">
+
+    <div class="error-code">
+      500
+    </div>
+
+    <h1>
+      Something went wrong
+    </h1>
+
+    <p>
+      An unexpected error occurred while processing your request.
+      Please try again later or contact the system administrator if the problem continues.
+    </p>
+
+    <div class="actions">
+
+      <a href="/dashboard" class="btn btn-primary">
+        Go to Dashboard
+      </a>
+
+      <a href="javascript:history.back()" class="btn btn-secondary">
+        Go Back
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<style>
+.error-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: var(--bg-secondary);
+}
+
+.error-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 45px;
+  text-align: center;
+
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+
+.error-code {
+  font-size: 90px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand);
+}
+
+
+.error-card h1 {
+  margin-top: 20px;
+  font-size: 32px;
+  color: var(--text-primary);
+}
+
+
+.error-card p {
+  margin: 18px 0 32px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+
+.btn {
+  padding: 12px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+
+.btn-primary {
+  background: var(--brand);
+  color: var(--text-inverse);
+}
+
+
+.btn-primary:hover {
+  background: var(--brand-hover);
+}
+
+
+.btn-secondary {
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+}
+
+
+@media(max-width:600px) {
+
+  .error-card {
+    padding: 30px 20px;
+  }
+
+  .error-code {
+    font-size: 70px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width:100%;
+  }
+
+}
+</style>

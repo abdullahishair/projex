@@ -1,0 +1,14 @@
+type ENVIROMENT = "DEVELOPMENT" | "PRODUCTION";
+
+const MODE = process.env.MODE as ENVIROMENT;
+
+export const env = {
+  MODE: MODE || "DEVELOPMENT",
+
+  DATABASE_URL: process.env.DATABASE_URL,
+  PORT: Number(process.env.PORT) || 4000,
+  JWT_SECRET: process.env.JWT_SECRET,
+  SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY!,
+  SUPABASE_URL: process.env.SUPABASE_URL!,
+  SUPABASE_BUCKET_NAME: process.env.SUPABASE_BUCKET_NAME!,
+};

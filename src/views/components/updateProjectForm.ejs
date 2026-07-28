@@ -1,0 +1,399 @@
+<style>
+    /* ---- Update form specific styles (mirroring create form) ---- */
+    .update-project-form-card {
+        max-width: 700px;
+        margin: 2rem auto;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        box-shadow: var(--shadow-lg);
+        transition: background var(--transition-base), border-color var(--transition-base);
+    }
+
+    .update-project-form-header {
+        margin-bottom: 2rem;
+    }
+
+    .update-project-form-title {
+        color: var(--text-primary);
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .update-project-form-subtitle {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        margin: 0.5rem 0 0 0;
+    }
+
+    .update-project-form-group {
+        width: 100%;
+        margin-bottom: 1.25rem;
+    }
+
+    .update-project-form-label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+    }
+
+    .update-project-form-required {
+        color: var(--text-primary);
+    }
+
+    .update-project-form-input,
+    .update-project-form-textarea,
+    .update-project-form-select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-color);
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        outline: none;
+        font-size: 1rem;
+        font-family: inherit;
+        box-sizing: border-box;
+        transition: border-color var(--transition-fast),
+            box-shadow var(--transition-fast),
+            background var(--transition-base),
+            color var(--transition-base);
+    }
+
+    .update-project-form-textarea {
+        resize: vertical;
+        min-height: 6rem;
+    }
+
+    .update-project-form-select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.9rem center;
+        padding-right: 2.5rem;
+    }
+
+    .update-project-form-error {
+        font-size: 0.75rem;
+        color: var(--text-primary);
+        margin-top: 0.25rem;
+        min-height: 1.25rem;
+    }
+
+    .update-project-form-dropzone {
+        width: 100%;
+        border: 1.5px dashed var(--border-color);
+        border-radius: 0.75rem;
+        background: var(--bg-secondary);
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        box-sizing: border-box;
+        transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .update-project-form-dropzone:hover {
+        border-color: var(--brand);
+        background: var(--bg-hover);
+    }
+
+    .update-project-form-preview {
+        display: none;
+        width: 100%;
+        max-height: 10rem;
+        object-fit: cover;
+        border-radius: 0.75rem;
+        margin-top: 0.75rem;
+        border: 1px solid var(--border-color);
+    }
+
+    .update-project-form-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+    }
+
+    .update-project-form-btn-secondary {
+        flex: 1;
+        padding: 0.75rem;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        border: 1px solid var(--border-color);
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+        transition: background var(--transition-fast), transform 0.1s;
+    }
+
+    .update-project-form-btn-secondary:hover {
+        background: var(--bg-hover);
+    }
+
+    .update-project-form-btn-submit {
+        flex: 1;
+        padding: 0.75rem;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        border: none;
+        color: var(--text-inverse);
+        background: var(--brand);
+        transition: background var(--transition-fast), transform 0.1s;
+    }
+
+    .update-project-form-btn-submit:hover {
+        background: var(--brand-hover);
+    }
+
+    .update-project-form-btn-submit:active {
+        transform: scale(0.98);
+    }
+
+    .update-project-form-btn-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .update-project-form-input:focus,
+    .update-project-form-textarea:focus,
+    .update-project-form-select:focus {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px var(--brand-light);
+    }
+
+    /* ---- Error popup (same as create) ---- */
+    #updateErrorPopup {
+        position: fixed;
+        top: 4%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--bg-primary);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.75rem;
+        box-shadow: var(--shadow-lg);
+        z-index: 1001;
+        display: none;
+        max-width: 90%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+</style>
+
+<!-- Update Project Form -->
+<div class="update-project-form-card">
+    <div class="update-project-form-header">
+        <h1 class="update-project-form-title">Update Project</h1>
+        <p class="update-project-form-subtitle">Edit the details of your project</p>
+    </div>
+
+    <form id="updateProjectForm" enctype="multipart/form-data">
+        <!-- Hidden ID (used in fetch URL) -->
+        <input type="hidden" id="updateProjectId" value="<%= project.id %>" />
+
+        <!-- Title -->
+        <div class="update-project-form-group">
+            <label class="update-project-form-label" for="updateTitle">
+                Title <span class="update-project-form-required">*</span>
+            </label>
+            <input id="updateTitle" name="title" type="text" placeholder="e.g. Portfolio Redesign"
+                class="update-project-form-input" required value="<%= project.title || '' %>" />
+            <p id="updateTitleError" class="update-project-form-error"></p>
+        </div>
+
+        <!-- Description -->
+        <div class="update-project-form-group">
+            <label class="update-project-form-label" for="updateDescription">
+                Description <span class="update-project-form-required">*</span>
+            </label>
+            <textarea id="updateDescription" name="description" placeholder="What's this project about?"
+                class="update-project-form-textarea" required><%= project.description || '' %></textarea>
+            <p id="updateDescriptionError" class="update-project-form-error"></p>
+        </div>
+
+        <!-- Status -->
+        <div class="update-project-form-group">
+            <label class="update-project-form-label" for="updateStatus">
+                Status <span class="update-project-form-required">*</span>
+            </label>
+            <select id="updateStatus" name="status" class="update-project-form-select" required>
+                <option value="pending" <%=project.status==='pending' ? 'selected' : '' %>>Pending</option>
+                <option value="active" <%=project.status==='active' ? 'selected' : '' %>>Active</option>
+                <option value="completed" <%=project.status==='completed' ? 'selected' : '' %>>Completed</option>
+            </select>
+            <p id="updateStatusError" class="update-project-form-error"></p>
+        </div>
+
+        <!-- Thumbnail (optional on update) -->
+        <div class="update-project-form-group">
+            <label class="update-project-form-label" for="updateThumbnail">Thumbnail</label>
+            <div class="update-project-form-dropzone" id="updateThumbnailDropzone">
+                <p id="updateThumbnailLabel">
+                    <% if (project.thumbnail) { %>
+                        Current: <strong>
+                            <%= project.thumbnail.split('/').pop() %>
+                        </strong> (click to change)
+                        <% } else { %>
+                            Click to upload an image (leave empty to keep current)
+                            <% } %>
+                </p>
+                <input id="updateThumbnail" name="thumbnail" type="file" accept="image/*" style="display:none;" />
+            </div>
+            <% if (project.thumbnail) { %>
+                <img id="updateThumbnailPreview" class="update-project-form-preview" src="<%= project.thumbnail %>"
+                    alt="Thumbnail preview" style="display: block;" />
+                <% } else { %>
+                    <img id="updateThumbnailPreview" class="update-project-form-preview" alt="Thumbnail preview"
+                        style="display: none;" />
+                    <% } %>
+                        <p id="updateThumbnailError" class="update-project-form-error"></p>
+        </div>
+
+        <!-- Actions -->
+        <div class="update-project-form-actions">
+            <a href="/dashboard/projects" class="update-project-form-btn-secondary"
+                style="text-decoration: none; text-align: center;">
+                Cancel
+            </a>
+            <button type="submit" id="updateSubmitBtn" class="update-project-form-btn-submit">
+                Update Project
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Error popup -->
+<div id="updateErrorPopup"></div>
+
+<!-- JavaScript -->
+<script>
+    (function () {
+        'use strict';
+
+        const form = document.getElementById('updateProjectForm');
+        const projectId = document.getElementById('updateProjectId').value;
+        const titleInput = document.getElementById('updateTitle');
+        const descriptionInput = document.getElementById('updateDescription');
+        const statusSelect = document.getElementById('updateStatus');
+        const thumbnailInput = document.getElementById('updateThumbnail');
+        const thumbnailDropzone = document.getElementById('updateThumbnailDropzone');
+        const thumbnailLabel = document.getElementById('updateThumbnailLabel');
+        const thumbnailPreview = document.getElementById('updateThumbnailPreview');
+        const submitBtn = document.getElementById('updateSubmitBtn');
+        const errorPopup = document.getElementById('updateErrorPopup');
+
+        const titleError = document.getElementById('updateTitleError');
+        const descriptionError = document.getElementById('updateDescriptionError');
+        const statusError = document.getElementById('updateStatusError');
+        const thumbnailError = document.getElementById('updateThumbnailError');
+
+        // ---- Thumbnail dropzone ----
+        thumbnailDropzone.addEventListener('click', () => thumbnailInput.click());
+
+        thumbnailInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            thumbnailLabel.textContent = file.name;
+            thumbnailError.textContent = '';
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                thumbnailPreview.src = e.target.result;
+                thumbnailPreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // ---- Clear client errors on input ----
+        [titleInput, descriptionInput].forEach(input => {
+            input.addEventListener('input', () => {
+                (input === titleInput ? titleError : descriptionError).textContent = '';
+                hideErrorPopup();
+            });
+        });
+        statusSelect.addEventListener('change', () => {
+            statusError.textContent = '';
+        });
+
+        // ---- Error popup helpers ----
+        function showErrorPopup(message) {
+            errorPopup.textContent = message || 'Something went wrong. Please try again.';
+            errorPopup.style.display = 'block';
+            setTimeout(() => { errorPopup.style.display = 'none'; }, 4000);
+        }
+        function hideErrorPopup() {
+            errorPopup.style.display = 'none';
+        }
+
+        // ---- Form submit ----
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Clear previous errors
+            titleError.textContent = '';
+            descriptionError.textContent = '';
+            statusError.textContent = '';
+            thumbnailError.textContent = '';
+            hideErrorPopup();
+
+            // ---- Client‑side validation ----
+            let hasError = false;
+            if (!titleInput.value.trim()) {
+                titleError.textContent = 'Title is required';
+                hasError = true;
+            }
+            if (!descriptionInput.value.trim()) {
+                descriptionError.textContent = 'Description is required';
+                hasError = true;
+            }
+            if (!statusSelect.value) {
+                statusError.textContent = 'Status is required';
+                hasError = true;
+            }
+            // Thumbnail is optional on update – no validation error
+            if (hasError) return;
+
+            // Build FormData
+            const formData = new FormData(form);
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Updating...';
+
+            try {
+                const res = await fetch(`/api/projects/${projectId}`, {
+                    method: 'PUT',
+                    body: formData,
+                });
+
+                const result = await res.json();
+
+                if (!res.ok) {
+                    // ---- Generic server error (no field‑specific parsing) ----
+                    showErrorPopup(result.error || result.message || 'Failed to update project.');
+                    return;
+                }
+
+                // // Success – redirect to project list
+                window.location.href = '/dashboard/projects';
+
+
+            } catch (err) {
+                console.error('Update error:', err);
+                showErrorPopup('Network error. Please check your connection.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Update Project';
+            }
+        });
+
+    })();
+</script>
