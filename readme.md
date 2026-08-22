@@ -223,16 +223,6 @@ This project is licensed under the ISC License.
 
 ---
 
-# 👨‍💻 Author
-
-**Abdullahi Shair**
-
-- GitHub: https://github.com/yourusername
-- Portfolio: https://yourportfolio.com
-- LinkedIn: https://linkedin.com/in/yourusername
-- Email: your@email.com
-
----
 
 # ⭐ Support
 
